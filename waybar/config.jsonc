@@ -1,0 +1,203 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 25,
+  "spacing": 0,
+  "margin": "0 0 0 0",
+  
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  
+  "modules-center": [
+    "custom/media"
+  ],
+  
+  "modules-right": [
+    "idle_inhibitor",
+    "network#speed",
+    "cpu",
+    "memory",
+    "temperature",
+    "backlight",
+    "tray",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "battery",
+    "custom/keyboard",
+    "clock"
+  ],
+
+  "network#speed": {
+    "interval": 1,
+    "format": "{bandwidthDownBytes}  {bandwidthUpBytes} ",
+    "tooltip": false
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+        "activated": "",       // когда блокировка сна включена
+        "deactivated": ""      // когда выключена
+    },
+    "tooltip": true
+  },
+
+  "backlight": {
+    "format": " {percent}%",
+    "tooltip": false
+  },
+
+  "custom/launcher": {
+    "format": "󰣇",
+    "tooltip": false,
+    "on-click": "wofi --show drun"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "○",
+      "empty": "⟡"
+    },
+    "persistent-workspaces": {
+      "*": 3
+    },
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "all-outputs": false,
+    "active-only": false
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 20,
+    "separate-outputs": false,
+    "rewrite": {
+      "": "Desktop"
+    }
+  },
+
+  "custom/media": {
+    "format": "{icon} {text}",
+    "format-icons": {
+      "Playing": "󰐊",
+      "Paused": "󰏤",
+      "Stopped": "󰓛"
+    },
+    "max-length": 60,
+    "exec": "~/.config/waybar/modules/mediaplayer.sh",
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl next",
+    "on-scroll-down": "playerctl previous",
+    "return-type": "json",
+    "interval": 2,
+    "tooltip": true
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "󰻠 {usage}%",
+    "tooltip": true,
+    "tooltip-format": "CPU: {usage}%\nAvg: {avg_frequency}GHz"
+  },
+
+  "memory": {
+    "interval": 3,
+    "format": "󰍛 {percentage}%",
+    "tooltip": true,
+    "tooltip-format": "RAM: {used:0.1f}G / {total:0.1f}G"
+  },
+
+  "temperature": {
+    "interval": 3,
+    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "format": "󰔏 {temperatureC}°C",
+    "critical-threshold": 80,
+    "format-critical": "󰸁 {temperatureC}°C",
+    "tooltip": false
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{volume}% {icon}",
+    "format-muted": "󰖁",
+    "format-icons": {
+        "headphone": "",
+        "hands-free": "",
+        "headset": "",
+        "phone": "",
+        "portable": "",
+        "car": "",
+        "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol"
+  },
+
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+    "on-click": "nm-connection-editor",
+    "max-length": 20
+  },
+
+  "bluetooth": {
+    "format": "󰂯",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "blueman-manager"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{timeTo}\nPower: {power}W"
+  },
+
+  "custom/keyboard": {
+    "exec": "~/.config/waybar/modules/keyboard.sh",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "hyprctl switchxkblayout at-translated-set-2-keyboard next",
+    "tooltip": false
+  },
+
+  "clock": {
+    "format": "󰥔 {:%H:%M}",
+    "format-alt": "󰃭 {:%d.%m.%Y}",
+    "tooltip-format": "<tt><big>{calendar}</big></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "format": {
+        "months": "<span color='#7aa2f7'><b>{}</b></span>",
+        "days": "<span color='#c0caf5'><b>{}</b></span>",
+        "weeks": "<span color='#9ece6a'><b>W{}</b></span>",
+        "weekdays": "<span color='#7aa2f7'><b>{}</b></span>",
+        "today": "<span color='#f7768e'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  }
+}

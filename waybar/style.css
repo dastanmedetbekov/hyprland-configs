@@ -1,0 +1,232 @@
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrains Mono", "Font Awesome 6 Free", monospace;
+  font-size: 11px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+window#waybar {
+  background: #143f24;
+  color: #ffffff;
+}
+
+#waybar {
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  padding: 0px 0px;
+  margin: 0px 0px;
+  box-shadow: none;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: transparent;
+  padding: 0px;
+  margin: 0px;
+}
+
+#custom-launcher {
+  font-size: 14px;
+  color: #ffffff;
+  padding: 0px 12px;
+  margin: 0px;
+  border-radius: 0;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+#custom-launcher:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#workspaces {
+  background: transparent;
+  padding: 0px;
+  margin: 0px;
+}
+
+#workspaces button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0px 8px;
+  margin: 0px;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  min-width: 24px;
+  font-size: 11px;
+  font-weight: normal;
+  border-bottom: 2px solid transparent;
+}
+
+#workspaces button.active {
+  color: #ffffff;
+  background: transparent;
+  font-weight: normal;
+  border-bottom: 2px solid #ffffff;
+}
+
+#workspaces button.occupied {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+#workspaces button.empty {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+#window {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0px 12px;
+  margin: 0px;
+  font-weight: normal;
+  font-size: 11px;
+}
+
+#custom-media {
+  color: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  padding: 0px 12px;
+  border-radius: 0;
+  font-weight: normal;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+#custom-media:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#cpu,
+#memory,
+#temperature {
+  padding: 0px 10px;
+  margin: 0px;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+}
+
+#cpu:hover,
+#memory:hover,
+#temperature:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#temperature.critical {
+  color: #ff5555;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#bluetooth,
+#battery,
+#custom-keyboard,
+#clock {
+  color: rgba(255, 255, 255, 0.9);
+  padding: 0px 10px;
+  margin: 0px;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+}
+
+#tray {
+  padding: 0px 8px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+#pulseaudio.muted {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-keyboard:hover,
+#clock:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+#network.disconnected {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#bluetooth.disabled {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+#bluetooth.connected {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#battery.charging {
+  color: #50fa7b;
+}
+
+#battery.warning {
+  color: #ffb86c;
+}
+
+#battery.critical {
+  color: #ff5555;
+}
+
+#custom-keyboard {
+  font-weight: normal;
+  min-width: 20px;
+}
+
+#clock {
+  font-weight: normal;
+  padding: 0px 12px;
+}
+
+tooltip {
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+#idle_inhibitor {
+    padding: 0 10px;
+    border-radius: 8px;
+}
+
+#idle_inhibitor.activated {
+    background-color: #88c0d0;
+    color: #2e3440;
+}
+
+#idle_inhibitor.deactivated {
+    background-color: #3b4252;
+    color: #eceff4;
+}
+
+tooltip label {
+  color: #ffffff;
+  font-size: 11px;
+}
