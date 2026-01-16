@@ -1,0 +1,16 @@
+#version 320 es
+precision highp float;
+
+in vec2 v_texcoord;
+out vec4 pixColor;
+uniform sampler2D tex;
+
+void main() {
+    vec4 c = texture(tex, v_texcoord);
+    // Конвертируем в оттенки серого
+    float g = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+    // Снижаем яркость: светлое становится серым, тёмное становится чёрным
+    g = g * 0.7;
+    pixColor = vec4(vec3(g), c.a);
+}
+
